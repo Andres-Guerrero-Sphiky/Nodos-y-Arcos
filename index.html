@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafo · Listas Enlazadas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!--  LIENZO  -->
+    <svg id="lienzo" xmlns="http://www.w3.org/2000/svg"></svg>
+
+
+    <!--  PANEL  -->
+    <div id="panel">
+        <div class="panel-header">
+            <h1>Grafo · Listas Enlazadas</h1>
+            <div class="acciones">
+                <button class="icono" onclick="ocultarPanel()" title="Ocultar panel">×</button>
+            </div>
+        </div>
+
+        <div class="panel-body">
+
+            <!-- Agregar nodo -->
+            <section>
+                <h2>Agregar nodo</h2>
+                <div class="fila">
+                    <input type="text" id="nodoId" placeholder="ID (ej: A)" maxlength="3">
+                </div>
+                <div class="fila">
+                    <input type="text" id="nodoNombre" placeholder="Nombre (opcional)">
+                    <button onclick="agregarNodoUI()">+</button>
+                </div>
+            </section>
+
+            <!-- Agregar arco -->
+            <section>
+                <h2>Agregar arco</h2>
+                <div class="fila">
+                    <input type="text" id="arcoOrigen" placeholder="Origen" maxlength="3">
+                    <input type="text" id="arcoDestino" placeholder="Destino" maxlength="3">
+                </div>
+                <div class="fila">
+                    <input type="number" id="arcoPeso" placeholder="Peso" value="1" step="any">
+                    <button onclick="agregarArcoUI()">+</button>
+                </div>
+                <label class="check">
+                    <input type="checkbox" id="arcoBidireccional">
+                    Bidireccional
+                </label>
+            </section>
+
+            <!-- Búsqueda de caminos -->
+            <section>
+                <h2>Búsqueda de caminos</h2>
+                <div class="fila">
+                    <input type="text" id="busqOrigen" placeholder="Desde" maxlength="3">
+                    <input type="text" id="busqDestino" placeholder="Hasta" maxlength="3">
+                </div>
+
+                <div class="checks-metodos">
+                    <label class="check">
+                        <input type="checkbox" id="usarBFS" checked>
+                        <span class="badge bfs">BFS</span>
+                        <span>en anchura</span>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" id="usarDFS">
+                        <span class="badge dfs">DFS</span>
+                        <span>en profundidad</span>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" id="usarDijkstra">
+                        <span class="badge dij">DIJ</span>
+                        <span>Dijkstra (más corto)</span>
+                    </label>
+                </div>
+
+                <!-- Control de velocidad de la animación -->
+                <div class="campo-velocidad">
+                    <span>Velocidad</span>
+                    <input type="range" id="velocidadAnim" min="50" max="800" value="250" step="50">
+                    <span class="vel-valor" id="velocidadValor">250 ms</span>
+                </div>
+
+                <button onclick="buscarCaminos()">Buscar</button>
+
+                <div id="resultados-busqueda"></div>
+            </section>
+
+            <!-- Edición -->
+            <section>
+                <h2>Edición</h2>
+                <div id="panel-edicion">
+                    <p class="hint">Click sobre un <b>nodo</b> o un <b>arco</b> del lienzo para editarlo.</p>
+                </div>
+            </section>
+
+            <!-- Atajos -->
+            <section>
+                <h2>Atajos</h2>
+                <div class="botones">
+                    <button class="secundario" onclick="cargarEjemplo()">Cargar ejemplo</button>
+                    <button class="peligro" onclick="vaciarGrafo()">Vaciar</button>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+
+    <!--  BOTÓN PARA REABRIR PANEL  -->
+    <button id="btn-mostrar-panel" onclick="mostrarPanel()" title="Mostrar panel">≡</button>
+
+
+    <!--  CONTROLES DE ZOOM  -->
+    <div id="zoom-ctrl">
+        <button onclick="zoomMas()" title="Acercar">+</button>
+        <button onclick="zoomMenos()" title="Alejar">−</button>
+        <button onclick="resetVista()" title="Restablecer vista" style="font-size: 13px;">⌂</button>
+    </div>
+
+
+    <!--  MENSAJES Y AYUDA  -->
+    <div id="mensaje" class="mensaje"></div>
+    <div id="status">arrastra el fondo para mover · click en nodo/arco para editar creadores · Villafrade y Vasquez</div>
+
+
+    <script src="Arco.js"></script>
+    <script src="Nodo.js"></script>
+    <script src="Grafo.js"></script>
+    <script src="Visualizacion.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
